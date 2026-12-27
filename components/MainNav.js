@@ -4,11 +4,12 @@ class MainNav extends HTMLElement {
             <div class="bg-white/90 border-b border-[hsl(var(--border))]">
                 <div class="container mx-auto px-4 py-3 flex items-center justify-between gap-4">
                     <a href="index.html" class="flex items-center gap-3">
-                        <img src="Assets/others/logo_ci.png"
+                        <img src="Assets/others/logo_ci_opt.png"
                              alt="Cenovia International"
                              class="h-14 md:h-16 w-auto"
-                             width="auto"
-                             height="64">
+                             width="69"
+                             height="64"
+                             decoding="async">
                     </a>
                     <div class="hidden md:flex items-center gap-2 text-sm text-[hsl(var(--muted-foreground))]">
                         <i data-lucide="globe"></i>

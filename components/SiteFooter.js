@@ -94,10 +94,18 @@ class SiteFooter extends HTMLElement {
                          </div>
                      </div>
                     <div class="text-center mt-8 text-[hsl(var(--muted-foreground))]">
-                        <p>© 2025 Cenovia International. All rights reserved.</p>
+                        <p>© ${new Date().getFullYear()} Cenovia International. All rights reserved.</p>
                     </div>
                 </div>
             </footer>
+            <a href="https://wa.me/916360817265?text=Hi%20Cenovia%20International%2C%20I%27d%20like%20to%20inquire%20about%20bulk%20sportswear%20manufacturing."
+               target="_blank"
+               rel="noopener noreferrer"
+               aria-label="Chat with Cenovia International on WhatsApp"
+               class="whatsapp-fab">
+                <i data-lucide="message-circle" aria-hidden="true"></i>
+                <span class="hidden sm:inline">WhatsApp</span>
+            </a>
         `;
         window.CenoviaUI?.refreshIcons(this);
     }

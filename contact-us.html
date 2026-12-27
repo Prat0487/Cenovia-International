@@ -3,16 +3,25 @@
 <head>
   <header-tags></header-tags>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <link rel="canonical" href="https://cenoviainternational.com/contact-us.html">
   <meta name="keywords" content="contact cenovia international, cenovia international contact, cenovia international email, cenovia international phone">
   <meta name="description" content="Contact Cenovia International - Get in touch with us">
   <title>Contact Us - Cenovia International</title>
+  <meta property="og:title" content="Contact Us - Cenovia International">
+  <meta property="og:description" content="Share quantities, customization, and export requirements for bulk sportswear manufacturing.">
+  <meta property="og:image" content="https://cenoviainternational.com/Assets/others/logo_ci.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://cenoviainternational.com/contact-us.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="/Assets/favicon/favicon-96x96.png" sizes="96x96" />
+  <link rel="shortcut icon" href="/Assets/favicon/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/Assets/favicon/apple-touch-icon.png" />
     
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="css/custom.css" rel="stylesheet">
   <link href="css/ui-theme.css" rel="stylesheet">
-  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js" defer></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
   <script type="module" src="js/ui-kit.js"></script>
   <script src="components/TopRibbon.js"></script>
   <script src="components/MainNav.js"></script>
@@ -43,7 +52,7 @@
               >
                   <div id="productContext" class="hidden mb-4 rounded-lg border border-[hsl(var(--border))] bg-[hsl(var(--accent))] p-4 text-sm"></div>
                   <div class="mb-4">
-                      <label class="block font-semibold mb-2">Name (required)</label>
+                      <label for="name" class="block font-semibold mb-2">Name (required)</label>
                       <input 
                           type="text" 
                           name="name" 
@@ -54,7 +63,7 @@
                       />
                   </div>
                   <div class="mb-4">
-                      <label class="block font-semibold mb-2">Company</label>
+                      <label for="company" class="block font-semibold mb-2">Company</label>
                       <input
                           type="text"
                           name="company"
@@ -64,10 +73,11 @@
                       />
                   </div>
                   <div class="mb-4">
-                      <label class="block font-semibold mb-2">Phone (required)</label>
+                      <label for="phone" class="block font-semibold mb-2">Phone (required)</label>
                       <input 
                           type="tel" 
                           name="phone" 
+                          id="phone"
                           autocomplete="tel"
                           inputmode="tel"
                           class="ui-input"
@@ -75,10 +85,11 @@
                       />
                   </div>
                   <div class="mb-4">
-                      <label class="block font-semibold mb-2">Email (required)</label>
+                      <label for="email" class="block font-semibold mb-2">Email (required)</label>
                       <input 
                           type="email" 
                           name="email" 
+                          id="email"
                           autocomplete="email"
                           class="ui-input"
                           required
@@ -86,7 +97,7 @@
                   </div>
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div class="mb-4">
-                          <label class="block font-semibold mb-2">Country / Region</label>
+                          <label for="country" class="block font-semibold mb-2">Country / Region</label>
                           <input
                               type="text"
                               name="country"
@@ -96,7 +107,7 @@
                           />
                       </div>
                       <div class="mb-4">
-                          <label class="block font-semibold mb-2">Estimated Quantity</label>
+                          <label for="quantity" class="block font-semibold mb-2">Estimated Quantity</label>
                           <input
                               type="text"
                               name="quantity"
@@ -108,7 +119,7 @@
                       </div>
                   </div>
                   <div class="mb-4">
-                      <label class="block font-semibold mb-2">Message</label>
+                      <label for="message" class="block font-semibold mb-2">Message</label>
                       <textarea 
                           name="message" 
                           id="message"
@@ -121,13 +132,23 @@
                   <input type="hidden" name="product_category" id="productCategoryField">
                   <input type="hidden" name="shortlist" id="shortlistField">
                   <p id="formStatus" class="hidden mb-4 text-sm"></p>
-                  <button 
-                      id="submitButton"
-                      type="submit"
-                      class="ui-btn-primary"
-                  >
-                      Submit Now
-                  </button>
+                  <div class="flex flex-wrap items-center gap-3">
+                      <button 
+                          id="submitButton"
+                          type="submit"
+                          class="ui-btn-primary"
+                      >
+                          Submit Now
+                      </button>
+                      <a id="whatsappInquiryBtn"
+                         href="https://wa.me/916360817265?text=Hi%20Cenovia%20International%2C%20I%27d%20like%20to%20inquire%20about%20bulk%20sportswear%20manufacturing."
+                         target="_blank"
+                         rel="noopener noreferrer"
+                         class="ui-btn-success">
+                          <i data-lucide="message-circle" aria-hidden="true"></i>
+                          <span>Send via WhatsApp</span>
+                      </a>
+                  </div>
               </form>
           </div>
           <aside class="ui-card p-6 md:p-8 space-y-4">
@@ -183,12 +204,19 @@
                       const typeLabel = product.productType === 'women' ? "Women's" : "Men's";
                       return `${product.name} (${typeLabel}, ${product.attributes.category})`;
                   }).join('; ');
-                  productContext.innerHTML = `<strong>Shortlist inquiry (${products.length} products):</strong> ${summary}`;
+                  productContext.textContent = '';
+                  const strong = document.createElement('strong');
+                  strong.textContent = `Shortlist inquiry (${products.length} products): `;
+                  productContext.appendChild(strong);
+                  productContext.appendChild(document.createTextNode(summary));
                   productContext.classList.remove('hidden');
                   productField.value = products.map(product => product.name).join(', ');
                   productTypeField.value = products.map(product => product.productType).join(', ');
                   productCategoryField.value = products.map(product => product.attributes.category || '').join(', ');
-                  messageField.value = `I would like to inquire about the following shortlisted products:\n\n${products.map(product => `- ${product.name} (${product.productType === 'women' ? "Women's" : "Men's"}, ${product.attributes.category}, ${product.attributes.grammage}, ${product.attributes.composition})`).join('\n')}\n\nPlease share MOQ, pricing, customization options, sampling timelines, and export lead times.`;
+                  const inquiryText = `I would like to inquire about the following shortlisted products:\n\n${products.map(product => `- ${product.name} (${product.productType === 'women' ? "Women's" : "Men's"}, ${product.attributes.category}, ${product.attributes.grammage}, ${product.attributes.composition})`).join('\n')}\n\nPlease share MOQ, pricing, customization options, sampling timelines, and export lead times.`;
+                  messageField.value = inquiryText;
+                  const waBtn = document.getElementById('whatsappInquiryBtn');
+                  if (waBtn) waBtn.href = `https://wa.me/916360817265?text=${encodeURIComponent(inquiryText)}`;
               }
               return;
           }
@@ -205,7 +233,10 @@
           productField.value = product;
           productTypeField.value = type || '';
           productCategoryField.value = category || '';
-          messageField.value = `I am interested in ${product}${category ? ` from the ${category} category` : ''}. Please share more details about customization, MOQ, pricing, export timelines, and available branding options.`;
+          const singleText = `I am interested in ${product}${category ? ` from the ${category} category` : ''}. Please share more details about customization, MOQ, pricing, export timelines, and available branding options.`;
+          messageField.value = singleText;
+          const waBtn = document.getElementById('whatsappInquiryBtn');
+          if (waBtn) waBtn.href = `https://wa.me/916360817265?text=${encodeURIComponent(singleText)}`;
       }
 
       function setFormStatus(message, type) {

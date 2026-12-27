@@ -38,10 +38,12 @@ class BuyerBar {
 
         if (!count) {
             this.bar.classList.add('hidden');
+            document.body.classList.remove('has-buyer-bar');
             return;
         }
 
         this.bar.classList.remove('hidden');
+        document.body.classList.add('has-buyer-bar');
         this.countEl.textContent = `${count} saved product${count === 1 ? '' : 's'}`;
         this.inquiryEl.href = BuyerUtils.buildInquiryUrl(keys);
         window.CenoviaUI?.refreshIcons(this.bar);

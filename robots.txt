@@ -7,15 +7,29 @@ Allow: /css/
 Allow: /data/
 Disallow: /bkp/
 Disallow: /.code-review-graph/
+Disallow: /saved-products.html
 
-Sitemap: https://cenoviainternational.com/sitemap.xml
-
-# Google
 User-agent: Googlebot
 Allow: /
 Disallow: /bkp/
 
-# Bing
 User-agent: Bingbot
 Allow: /
 Disallow: /bkp/
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+Sitemap: https://cenoviainternational.com/sitemap.xml
